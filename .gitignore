@@ -1,0 +1,13 @@
+*.deb
+*.buildinfo
+*.changes
+debian-iso-remaster-*/
+*.swp
+*~
+.DS_Store
+/tmp/
+*.iso
+__pycache__/
+*.pyc
+.vscode/
+.idea/

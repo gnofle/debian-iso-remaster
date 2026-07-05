@@ -1,0 +1,19 @@
+name: Build and Release
+on:
+  push:
+    tags: ['v*']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Install deps
+      run: sudo apt-get update && sudo apt-get install -y dpkg-dev squashfs-tools xorriso binutils
+    - name: Build
+      run: chmod +x build.sh && ./build.sh
+    - name: Release
+      uses: softprops/action-gh-release@v1
+      with:
+        files: '*.deb'
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
